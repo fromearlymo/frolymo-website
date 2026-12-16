@@ -43,7 +43,7 @@ body :focus-visible{outline:3px solid #8060bf;outline-offset:4px}
 .guide-page .guide-note{font-size:15px}
 .guide-page .guide-preview{margin:0 auto;width:min(100%,224px)}
 .editorial-page .mag-phone-frame{padding:5px;border-radius:30px;border:2px solid #545a69;background:#101324;box-shadow:0 10px 24px #13182f20}
-.editorial-page .mag-phone-frame img{display:block;width:100%;height:auto;aspect-ratio:auto;border-radius:23px;object-fit:contain}
+.editorial-page .mag-phone-frame img{display:block;width:100%;height:auto;aspect-ratio:auto 840/1860;border-radius:23px;object-fit:contain}
 .guide-page .guide-preview figcaption,.mag-app-preview figcaption{text-align:center;font-size:15px;line-height:1.52;margin:12px auto 0;color:#514c5e}
 .guide-page .guide-media summary{padding:11px 0;line-height:1.5;min-height:48px;font-size:16px}
 .guide-page .guide-media details[open]{border-color:#9382b0}
@@ -122,3 +122,5 @@ html:has(.editorial-page){scroll-padding-top:12px}
  .guide-page .guide-section h2~p{margin-top:7px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.editorial-page .mag-phone-frame img[width="1080"]{aspect-ratio:auto 1080/2640}
