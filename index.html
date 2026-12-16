@@ -23,10 +23,10 @@
   <link rel="preload" href="./assets/fonts/NotoSansKR-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css?v=20261111-noto">
   <link rel="stylesheet" href="./css/editorial.css?v=20261211-column">
-  <link rel="stylesheet" href="./css/brick-home.css?v=66-feature-preview">
+  <link rel="stylesheet" href="./css/brick-home.css?v=67-eye">
   <link rel="preload" as="image" href="./assets/editorial/dawn-site.webp">
   <script src="./js/config.js" defer></script>
-  <script src="./js/main.js?v=66-feature-preview" defer></script>
+  <script src="./js/main.js?v=67-eye" defer></script>
 <link rel="stylesheet" href="css/responsive.css?v=1216-2">
 </head>
 <body class="editorial-page">
@@ -72,8 +72,12 @@
           <p>12월, 내가 쌓은 하루</p>
           <p class="units"><b>13.5</b> 공수</p>
           <p>전체 현장 · 기록한 날 12일</p>
-          <div class="pay-line"><span>예상 금액 (세전)</span><button type="button" hidden>금액 숨기기</button></div>
-          <p class="amount">2,497,500원</p>
+          <div class="pay-line"><span>예상 금액 (세전)</span><button type="button" hidden aria-controls="demo-amount">
+            <svg class="eye-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.4A11 11 0 0 1 12 5c5 0 8.5 4 10 7a17 17 0 0 1-3.2 4.2M6 6.8A16 16 0 0 0 2 12c1.5 3 5 7 10 7 1.9 0 3.5-.5 5-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            <svg class="eye-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12c1.5-3 5-7 10-7s8.5 4 10 7c-1.5 3-5 7-10 7S3.5 15 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>금액 숨기기</span>
+          </button></div>
+          <p class="amount" id="demo-amount">2,497,500원</p>
         </div>
       </article>
       <article class="showcase feature">

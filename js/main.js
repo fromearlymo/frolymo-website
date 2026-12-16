@@ -37,7 +37,8 @@
     const setHidden = value => {
       concealed = value;
       amount.textContent = value ? '••••원' : visibleAmount;
-      toggle.textContent = value ? '금액 보이기' : '금액 숨기기';
+      toggle.classList.toggle('concealed', value);
+      toggle.querySelector('span').textContent = value ? '금액 보이기' : '금액 숨기기';
     };
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
