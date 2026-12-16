@@ -3,7 +3,7 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 .editorial-page .mag-shell{width:min(1160px,88%)}
 .editorial-page .mag-header{display:flex;align-items:center;justify-content:space-between;background:var(--midnight);width:100%;padding:0 max(6%,(100% - 1160px)/2);color:white;height:80px;border-bottom:1px solid #ffffff21;position:relative;z-index:5}
 .wordmark{display:flex;align-items:center;gap:10px;font:bold 23px Arial;letter-spacing:-.04em}
-.wordmark img{border-radius:9px}
+
 .mag-nav-row{border:none;margin:0;min-height:auto}
 .mag-navigation{gap:clamp(18px,3vw,46px);font-size:15px}
 .mag-navigation a:hover,.mag-menu-toggle{color:var(--sun)}
@@ -41,7 +41,7 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 .band .mag-guide-button{max-width:350px}
 @media(max-width:760px){
  .editorial-page .mag-header{height:64px}
- .wordmark{font-size:19px;gap:7px}.wordmark img{width:35px;height:35px}
+ .wordmark{font-size:19px;gap:7px}
  .mag-menu-toggle i,.mag-menu-toggle[aria-expanded=true] i:after{border-color:currentColor;background-color:transparent}
  .mag-navigation{left:auto;width:185px;color:var(--midnight)}
  .dawn{background:linear-gradient(#0b1023 3%,#0b1023f5 34%,#0b102341 72%,#0b10238a),url(../assets/editorial/dawn-site.webp) 57% bottom/auto 70% no-repeat,#0b1023}
@@ -60,7 +60,7 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
  .mag-navigation a:hover{color:#58467a}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.wordmark img{background:#f6f5f0;padding:3px}
+
 @media(max-width:760px){.intro br:first-child{display:inline}.intro{font-size:clamp(14px,4vw,19px)}}
 
 .hint a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
@@ -88,6 +88,6 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 #tester-help>p+aside{margin-top:20px}
 .mag-phone-frame img{aspect-ratio:840/1860;object-fit:contain}
 
-.wordmark .symbol-only{width:44px;height:44px;background:#f6f5f0;border-radius:9px;overflow:hidden;display:grid;place-items:center}
-.wordmark .symbol-only img{width:100%;height:auto;padding:0;clip-path:inset(0 0 38%);transform:translateY(7%);border-radius:0}
-@media(max-width:760px){.wordmark .symbol-only{width:35px;height:35px;border-radius:8px}}
+.wordmark .symbol-only{display:flex;width:54px}
+.wordmark .symbol-only img{width:100%;height:auto}
+@media(max-width:760px){.wordmark .symbol-only{width:44px}}
