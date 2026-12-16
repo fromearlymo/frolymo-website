@@ -87,3 +87,7 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 .mag-preview-enlarge{cursor:zoom-in}
 #tester-help>p+aside{margin-top:20px}
 .mag-phone-frame img{aspect-ratio:840/1860;object-fit:contain}
+
+.wordmark .symbol-only{width:44px;height:44px;background:#f6f5f0;border-radius:9px;overflow:hidden;display:grid;place-items:center}
+.wordmark .symbol-only img{width:100%;height:auto;padding:0;clip-path:inset(0 0 38%);transform:translateY(7%);border-radius:0}
+@media(max-width:760px){.wordmark .symbol-only{width:35px;height:35px;border-radius:8px}}
