@@ -91,3 +91,12 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 .wordmark .symbol-only{display:flex;width:54px}
 .wordmark .symbol-only img{width:100%;height:auto}
 @media(max-width:760px){.wordmark .symbol-only{width:44px}}
+
+#tester-help .signup article{display:flex;flex-direction:column;align-items:stretch;word-break:keep-all;overflow-wrap:anywhere}
+#tester-help .signup .actions{margin-top:22px}
+#tester-help .signup .apply{width:100%;text-align:center}
+#tester-help .ios-join{background:#11182c;color:#fff}
+#tester-help .ios-join:hover{background:#28375a}
+#tester-help .find-account{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:6px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#tester-help .backup{font-size:15px;margin-top:0}
+@media(min-width:960px){#tester-help .signup article>p:first-of-type{min-height:5.25em}}
