@@ -23,10 +23,10 @@
   <link rel="preload" href="./assets/fonts/NotoSansKR-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css?v=20261111-noto">
   <link rel="stylesheet" href="./css/editorial.css?v=20261211-column">
-  <link rel="stylesheet" href="./css/brick-home.css?v=65-brand-slogan">
+  <link rel="stylesheet" href="./css/brick-home.css?v=66-feature-preview">
   <link rel="preload" as="image" href="./assets/editorial/dawn-site.webp">
   <script src="./js/config.js" defer></script>
-  <script src="./js/main.js?v=20261125-preview" defer></script>
+  <script src="./js/main.js?v=66-feature-preview" defer></script>
 </head>
 <body class="editorial-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -51,51 +51,73 @@
         <figure class="device"><img src="./assets/guide/yearly-2026.svg?v=db7310e" alt="일한 날마다 벽돌이 쌓이는 연도별 공수 달력 개발 예시" fetchpriority="high" width="840" height="1860"></figure>
       </div>
     </section>
-    <section id="service" class="mag-shell showcase" aria-labelledby="service-title">
-      <div class="details">
-        <p class="label">01　벽돌 달력 · 금액 숨기기</p>
-        <h2 id="service-title">일한 날마다 벽돌 한 장.<br>한 해가 한눈에 보여요.</h2>
-        <p>공수를 기록한 날마다 벽돌이 쌓여요. 1월부터 12월까지 언제 얼마나 일했는지 한눈에 살펴보세요.</p>
-        <h3>사람이 많을 땐 금액만 쏙 가려요.</h3>
-        <p>TBM 시간이나 동료와 함께 있을 때는 ‘금액 숨기기’를 눌러 보세요. 금액을 가리고 공수만 확인할 수 있어요.</p>
-        <div class="monthly"><p class="label">02　홈 화면</p>
-        <h3>이번 달 공수와 예상 금액을 큼지막하게</h3>
-        <p>홈에서 이번 달에 쌓은 공수와 예상 금액을 바로 확인하세요. ‘세후로 보기’를 선택하고 공제율도 조절할 수 있어요.</p></div>
-      </div>
-      <section id="app-preview" class="mag-app-preview section-anchor" aria-labelledby="app-preview-title">
-        <h2 id="app-preview-title">앱 화면 미리보기</h2>
+    <section id="service" class="mag-shell" aria-label="기능별 앱 화면">
+      <article class="showcase feature">
+        <div class="details">
+          <p class="label">01　월별 벽돌 달력</p>
+          <h2>일한 날마다 벽돌 한 장.<br>한 해가 한눈에 보여요.</h2>
+          <p>한 달 동안 일한 날은 벽돌로 채워지고, 쉰 날은 빈칸으로 남아요. 연도별로 바꾸면 열두 달을 한눈에 볼 수 있어요.</p>
+          <a class="sample-link" href="./assets/guide/yearly-2026.svg?v=db7310e">연간 달력 크게 보기 ↗</a>
+        </div>
+        <a class="feature-phone mag-phone-frame" href="./assets/guide/calendar-2026.svg?v=db7310e" aria-label="12월 벽돌 달력 크게 보기"><img src="./assets/guide/calendar-2026.svg?v=db7310e" width="840" height="1860" alt="12월 16일까지 13.5공수가 쌓인 월간 벽돌 달력" loading="lazy"></a>
+      </article>
+      <article class="showcase feature privacy-demo">
+        <div class="details">
+          <p class="label">02　금액 숨기기</p>
+          <h2>사람이 많을 땐<br>금액만 쏙 가려요.</h2>
+          <p>TBM 시간이나 동료와 함께 있을 때 ‘금액 숨기기’를 눌러 보세요. 일한 날과 공수는 그대로 보이고 예상 금액만 가려져요.</p>
+        </div>
+        <div class="pay-example" aria-label="금액 숨기기 체험">
+          <p>12월, 내가 쌓은 하루</p>
+          <p class="units"><b>13.5</b> 공수</p>
+          <p>전체 현장 · 기록한 날 12일</p>
+          <div class="pay-line"><span>예상 금액 (세전)</span><button type="button" hidden>금액 숨기기</button></div>
+          <p class="amount">2,497,500원</p>
+        </div>
+      </article>
+      <article class="showcase feature">
+        <div class="details"><p class="label">03　홈 화면</p>
+          <h2>이번 달 공수와<br>예상 금액을 큼지막하게</h2>
+          <p>홈을 열면 이번 달에 몇 공수를 일했고 얼마를 받을지 바로 보여요. ‘세후로 보기’를 선택하고 공제율도 조절할 수 있어요.</p>
+          <a class="sample-link" href="./assets/editorial/app-home-original.jpg">홈 화면 크게 보기 ↗</a>
+        </div>
+        <a class="feature-phone mag-phone-frame" href="./assets/editorial/app-home-original.jpg" aria-label="공수와 예상 금액이 보이는 홈 화면 크게 보기"><img src="./assets/editorial/app-home-original.jpg" width="1080" height="2640" alt="1.0공수와 예상 금액 180,000원이 표시된 홈 화면" loading="lazy"></a>
+      </article>
+      <p class="example-note">개발 중인 앱의 예시입니다. 기록과 금액은 예시이며 출시 화면은 달라질 수 있어요.</p>
+    </section>
+      <section id="app-preview" class="mag-app-preview section-anchor mag-shell band more-screens" aria-labelledby="app-preview-title">
+        <div><h2 id="app-preview-title">앱 화면 더 보기</h2>
         <p class="preview-tip">아래 버튼을 터치하거나 클릭해 앱 화면을 미리 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
         <div class="mag-preview-options" role="group" aria-label="미리 볼 앱 화면" hidden>
-          <button type="button" aria-pressed="true" data-preview-src="./assets/guide/guide-11-hide-income.webp" data-preview-alt="예상 금액을 가린 홈 화면">금액 숨기기</button>
+          <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-11-hide-income.webp" data-preview-alt="예상 금액을 가린 홈 화면">금액 숨기기</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-01-home.webp" data-preview-alt="이번 달의 공수와 예상 금액, 오늘 공수 기록하기 버튼이 보이는 홈 화면">홈</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/yearly-2026.svg?v=db7310e" data-preview-alt="1월부터 12월까지의 공수 기록을 색으로 보여 주는 연도별 벽돌 달력">벽돌 달력</button>
-          <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-03-record.webp" data-preview-alt="근무 현장과 날짜, 공수를 선택하는 공수 기록 화면">공수 기록</button>
+          <button type="button" aria-pressed="true" data-preview-src="./assets/guide/guide-03-record.webp" data-preview-alt="근무 현장과 날짜, 공수를 선택하는 공수 기록 화면">공수 기록</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-13-weather-detail.webp" data-preview-alt="경기도 평택시의 내일 예보와 시간대별 날씨를 보여 주는 화면">현장 날씨</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/calendar-2026.svg?v=db7310e" data-preview-alt="날짜별 공수를 표시한 월간 벽돌 달력">월간 달력</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-12-weather-home.webp" data-preview-alt="날씨와 공수가 보이는 홈 화면">날씨와 공수</button>
           <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-29-safety.webp" data-preview-alt="앱에서 응원 편지를 읽는 안전 문자함 화면">안전 문자함</button>
-          <button type="button" aria-pressed="false" data-preview-src="./assets/guide/guide-28-magazine.webp" data-preview-alt="현장 이야기에서 공식 칼럼을 읽는 화면">현장 이야기</button>
+          <button type="button" aria-pressed="false" data-preview-src="./assets/editorial/column-trades-2026.png" data-preview-href="./magazine/ai-and-concrete/" data-preview-alt="생성형 AI와 콘크리트 마감 기술을 다룬 프롤리모 칼럼">현장 이야기</button>
         </div>
-        <figure>
+        </div><figure>
           <div class="mag-phone-frame">
-            <a class="mag-preview-enlarge" href="./assets/guide/guide-11-hide-income.webp" aria-label="공수는 그대로 보이고 예상 금액만 가린 홈 화면 크게 보기">
-              <img src="./assets/guide/guide-11-hide-income.webp" width="840" height="1860" alt="공수는 그대로 보이고 예상 금액만 가린 홈 화면" loading="lazy" decoding="async">
+            <a class="mag-preview-enlarge" href="./assets/guide/guide-03-record.webp" aria-label="현장과 날짜를 선택하는 공수 기록 화면 크게 보기">
+              <img src="./assets/guide/guide-03-record.webp" width="840" height="1860" alt="현장과 날짜를 선택하는 공수 기록 화면" loading="lazy" decoding="async">
             </a>
           </div>
-          <figcaption>개발 중인 앱에서 촬영한 기능 예시예요.<br>기록·금액·날씨는 예시이며, 출시 화면은 달라질 수 있어요.</figcaption>
+          <figcaption>개발 중인 앱의 기능 예시예요.<br>기록·금액·날씨는 예시이며, 출시 화면은 달라질 수 있어요.</figcaption>
         </figure>
       </section>
-    </section>
 
     <section id="field-notes" class="mag-shell band">
-      <p class="label">03　안전 문자함 · 현장 이야기</p>
+      <p class="label">04　안전 문자함 · 현장 이야기</p>
       <div class="tiles">
         <a href="./guide/"><img src="./assets/editorial/workday-morning-start.jpg" alt="아침 현장에서 인사하는 동료들" loading="lazy"><h3>안전 문자함 →</h3><p>출근길에 소중한 사람이 보낸 응원을 다시 읽어 보세요.</p></a>
-        <a href="./magazine/"><img src="./assets/editorial/industrial-pipes.webp" alt="현장 배관" loading="lazy"><h3>현장 이야기 →</h3><p>현장 기술과 안전, 일하는 사람들의 이야기를 프롤리모 칼럼에서 만나보세요.</p></a>
+        <div><a href="./magazine/ai-and-concrete/"><img src="./assets/editorial/industrial-pipes.webp" alt="현장 배관" loading="lazy"><h3>현장 이야기 →</h3><p>현장 기술과 안전, 일하는 사람들의 이야기를 프롤리모 칼럼에서 만나보세요.</p></a><a class="sample-link" href="./magazine/ai-and-concrete/">칼럼 읽기 · AI가 대신하기 어려운 콘크리트 마감 ↗</a></div>
       </div>
     </section>
     <section class="mag-shell band">
-      <p class="label">04　현장터 · 일자리 · 걸음수</p>
+      <p class="label">05　현장터 · 일자리 · 걸음수</p>
       <div class="tiles three">
         <article><h3>현장터</h3><p>필요한 물건을 찾아보고 현장 근처에서 직접 거래해요.</p></article>
         <article><h3>일자리</h3><p>함께 일할 동료를 구하거나 일자리를 찾아보세요.</p></article>

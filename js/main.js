@@ -23,6 +23,39 @@
   document.addEventListener('click', event => {
     if (!menu?.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
   });
+  // Demonstrate one hide/reveal cycle on entry. A tap always takes control.
+  const demo = document.querySelector('.pay-example');
+  if (demo) {
+    const toggle = demo.querySelector('button');
+    const amount = demo.querySelector('.amount');
+    const visibleAmount = amount.textContent;
+    let concealed = false;
+    let manual = false;
+    let timer;
+    const setHidden = value => {
+      concealed = value;
+      amount.textContent = value ? '••••원' : visibleAmount;
+      toggle.textContent = value ? '금액 보이기' : '금액 숨기기';
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      manual = true;
+      clearTimeout(timer);
+      setHidden(!concealed);
+    });
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.intersectionRatio >= 0.5)) return;
+        observer.disconnect();
+        if (manual) return;
+        timer = setTimeout(() => {
+          setHidden(true);
+          timer = setTimeout(() => setHidden(false), 2400);
+        }, 1800);
+      }, { threshold: 0.5 });
+      observer.observe(demo);
+    }
+  }
   const preview = document.querySelector('#app-preview');
   const previewOptions = preview?.querySelector('.mag-preview-options');
   const previewLink = preview?.querySelector('.mag-preview-enlarge');
@@ -33,7 +66,7 @@
       const { previewSrc, previewAlt } = button.dataset;
       previewImage.alt = previewAlt;
       previewImage.src = previewSrc;
-      previewLink.href = previewSrc;
+      previewLink.href = button.dataset.previewHref || previewSrc;
       previewLink.setAttribute('aria-label', `${previewAlt} 크게 보기`);
       buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
     }));
