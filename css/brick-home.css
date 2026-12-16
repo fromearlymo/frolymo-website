@@ -62,3 +62,12 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .wordmark img{background:#f6f5f0;padding:3px}
 @media(max-width:760px){.intro br:first-child{display:inline}.intro{font-size:clamp(14px,4vw,19px)}}
+
+.hint a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#tester-help h2{font-size:clamp(25px,3vw,40px);line-height:1.35;letter-spacing:-.05em}
+#tester-help p{margin-top:12px;line-height:1.75;font-size:clamp(16px,1.4vw,18px);color:#40465a}
+#tester-help .tiles{margin:30px 0}
+#tester-help article,#tester-help aside{padding:clamp(20px,3vw,36px);border-radius:18px;background:#fff}
+#tester-help aside{background:#11182c;color:white}
+#tester-help aside p{color:#ecedf4}
+#tester-help strong{color:var(--sun)}
