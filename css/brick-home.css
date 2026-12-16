@@ -82,3 +82,8 @@ body.editorial-page{background:#f6f5f0;word-break:keep-all;--sun:#ffcf69;--midni
 #tester-help #play-help p{font-size:18px;line-height:1.65}
 #tester-help .pic-link,.hint .pic-link{color:var(--midnight);background:var(--sun);font-weight:750;display:inline-flex;align-items:center;padding:10px 14px;min-height:48px;border-radius:10px;text-decoration:none;margin-top:12px;font-size:16px}
 @media(max-width:1000px){#play-help ol{grid-template-columns:1fr}#play-help li{padding:16px}}
+
+.preview-tip{font-size:17px;line-height:1.65;margin:12px 0 16px;color:#383f54}
+.mag-preview-enlarge{cursor:zoom-in}
+#tester-help>p+aside{margin-top:20px}
+.mag-phone-frame img{aspect-ratio:840/1860;object-fit:contain}
