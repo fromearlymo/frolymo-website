@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const config = window.FROLYMO_CONFIG || {};
+  const topics = document.querySelector('#guide-topics');
+  if (topics && matchMedia('(max-width: 760px)').matches) topics.open = false;
   const menuButton = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('#primary-navigation');
   const closeMenu = () => {
