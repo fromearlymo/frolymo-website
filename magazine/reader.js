@@ -11,7 +11,7 @@
     document.querySelector('#fallback-title').hidden = false;
     notice.textContent = '기사를 불러오고 있습니다.';
     if (!id || !/^[\w-]{1,128}$/.test(id)) {
-      notice.textContent = '공유받은 기사 링크를 열어 주세요.';
+      notice.textContent = id ? '공유받은 기사 링크를 열어 주세요.' : '아래에서 읽고 싶은 칼럼을 선택해 주세요.';
       return;
     }
     try {
