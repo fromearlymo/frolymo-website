@@ -1,7 +1,11 @@
 'use strict';
 (() => {
   const {call, renderArticle} = window.FrolymoMagazine;
-  const id = new URL(location.href).searchParams.get('id');
+  const params = new URL(location.href).searchParams;
+  if (!params.has('id')) return;
+  const id = params.get('id');
+  document.querySelector('#columns').hidden = true;
+  document.querySelector('#reader-view').hidden = false;
   const notice = document.querySelector('#notice');
   const article = document.querySelector('#article');
   const share = document.querySelector('#share');
