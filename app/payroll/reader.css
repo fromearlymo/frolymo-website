@@ -1,0 +1,66 @@
+:root {color-scheme:light;--midnight:#0b1023;--sun:#ffcf69;--rule:#d9dce3}
+html {scroll-behavior:auto;scroll-padding-top:12px}
+body {background:#f6f5f0;color:var(--midnight);line-height:1.6;font-weight:520;letter-spacing:-.025em;font-size:18px;overflow-wrap:anywhere}
+.wrap {width:min(920px,100% - 2 * clamp(16px,4vw,48px));margin-inline:auto}
+header {background:var(--midnight);color:white}
+header .wrap,.modes,.pages {display:flex;align-items:center}
+header .wrap {justify-content:space-between;gap:8px;min-height:72px;flex-wrap:wrap;padding-block:10px}
+button,a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:8px;color:inherit;font-weight:700;letter-spacing:-.025em;font-size:17px;cursor:pointer;border:0;background:transparent;touch-action:manipulation}
+main :focus-visible {outline:3px solid #64508c;outline-offset:2px}
+svg {height:21px;width:21px;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.save {background:var(--sun);color:var(--midnight);padding:8px 17px;border-radius:10px}
+.save:hover {background:#ffdf99}
+main {padding:clamp(22px,3.2vw,36px) 0 36px}
+h1,h2 {font-weight:800;letter-spacing:-.048em;line-height:1.32}
+h1 {font-size:clamp(28px,4vw,36px)}
+.intro,.site {font-size:17px;color:#49536a;margin-top:9px;line-height:1.65;text-wrap:pretty}
+#controls {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pages,.modes {flex-wrap:wrap}
+.modes {order:2;background:#e7e7e2;border-radius:10px;padding:3px;gap:3px}
+.modes button {color:#43495c;padding:2px 14px;border-radius:8px;min-height:44px;font-size:16px}
+.modes button[aria-pressed=true] {background:white;color:var(--midnight);box-shadow:0 1px 4px #10214224}
+.pages {gap:8px}
+.pages button {border-radius:9px;background:white;border:1px solid #c4c7ce;padding:8px 18px}
+.pages button[aria-pressed=true] {color:white;background:#19223c;border-color:#19223c}
+button[aria-pressed=false]:hover {background:#fff5d7}
+section {margin-top:16px}
+.readable,.printed {margin:auto;background:#fff;border:1px solid var(--rule);box-shadow:0 5px 16px #11223b09}
+.printed {width:100%;height:auto}
+.readable {padding:clamp(16px,3.5vw,36px);border-radius:12px;font-variant-numeric:tabular-nums}
+h2 {font-size:clamp(21px,3.3vw,28px)}
+.site {margin-top:6px}
+dl,table {margin:20px 0 0;border-top:2px solid #1b213b}
+dl div {display:flex;align-items:center;flex-wrap:wrap;gap:0 9px;border-bottom:1px solid var(--rule);padding:11px 6px}
+dt {color:#47516a}
+dd {font-weight:720;margin:0 0 0 auto;font-size:1.08em}
+small {color:#55657a;font-size:15px;display:inline-block}
+.net,tfoot {background:#eff3fa;color:#1b2847;font-weight:750}
+.net dt {color:inherit}
+.difference {margin-top:20px;padding:12px;background:#fff2d5;border-radius:7px;font-weight:650;text-align:center;text-wrap:balance}
+.difference strong {font-weight:850;font-size:1.15em}
+table {border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td {padding:10px 6px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child {text-align:left;width:34%}
+th:nth-child(2) {width:20%}
+thead {color:#47516a}
+tbody th {font-weight:550}
+#next,.open {margin:16px auto 0;display:flex;border:1px solid #bbbfc9;border-radius:10px;min-height:54px;width:100%;background:white}
+#next:hover {background:#fff4d8}
+@media (max-width:760px) {
+ header .wrap {min-height:64px;padding-block:8px}
+ .save {padding-inline:13px}
+ .intro,.site {font-size:16px}
+ #controls {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:17px}
+ .modes,.pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modes {order:0}
+ .modes button,.pages button {font-size:16px;padding-inline:4px;gap:5px}
+ section {margin-top:12px}
+ body {font-size:17px}
+ dl div,td,th {padding:10px 2px}
+ small {display:block;font-size:14px}
+}
+@media(max-width:359px) {
+ .pages button {font-size:15px}
+ .readable {padding-inline:12px}
+ th,td {font-size:16px}
+}

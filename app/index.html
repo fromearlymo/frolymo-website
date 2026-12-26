@@ -27,6 +27,7 @@
   <script src="../js/config.js" defer></script>
   <script src="../js/main.js?v=67-eye" defer></script>
 <link rel="stylesheet" href="../css/responsive.css?v=1216-2">
+<link rel="stylesheet" href="./payroll/feature.css">
 <style>
 .mag-header.mag-shell{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mag-header .mag-nav-row{display:flex;gap:clamp(12px,2vw,32px);align-items:center}
@@ -51,7 +52,8 @@
           <p class="status" data-prelaunch-only>건설현장 라이프스타일 앱 프롤리모 · 출시 준비 중</p>
           <h1 id="hero-title"><span>벽돌 한 장,</span> 오늘도 쌓았어요.</h1>
           <p class="intro">공수를 기록하면 벽돌 달력에 하루가 쌓이고,<br> 예상 금액은 큼지막하게 보여요.<br> 옆 사람이 보일 땐 금액만 숨기세요.</p>
-          <div class="actions"><a class="apply" href="#tester-help">테스트 참여 방법 보기 <span aria-hidden="true">↓</span></a></div>
+          <div class="actions"><a class="apply" href="#tester-help">테스트 참여 방법 보기 <span aria-hidden="true">↓</span></a>
+            <a class="look" href="#payroll">급여정산표 예시 <span aria-hidden="true">↓</span></a></div>
           <p class="hint" style="font-size:16px">누구보다 먼저 쓰고, 함께 만들기</p>
         </div>
         <figure class="device"><img src="../assets/guide/yearly-2026.svg?v=db7310e" alt="일한 날마다 벽돌이 쌓이는 연도별 공수 달력 개발 예시" fetchpriority="high" width="840" height="1860"></figure>
@@ -93,6 +95,33 @@
         </div>
         <a class="feature-phone mag-phone-frame" href="../assets/editorial/app-home-original.jpg" aria-label="공수와 예상 금액이 보이는 홈 화면 크게 보기"><img src="../assets/editorial/app-home-original.jpg" width="1080" height="2640" alt="1.0공수와 예상 금액 180,000원이 표시된 홈 화면" loading="lazy" decoding="async"></a>
       </article>
+      <article class="showcase feature" id="payroll" aria-labelledby="payroll-title">
+        <div class="details">
+          <p class="label">04　급여정산표</p>
+          <h2 id="payroll-title">이번 달 급여,<br>일한 만큼 받았나요?</h2>
+          <p>공수와 단가를 기록하면 공제액을 뺀 예상 실수령액이 나와요. 통장에 들어온 금액을 입력해 차이를 확인해 보세요.</p>
+          <a class="statement-link" href="./payroll/">급여정산표 예시 보기
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </a>
+          <p class="statement-hint">월별 정산과 날짜별 공수를 PDF로 저장할 수 있어요.</p>
+        </div>
+        <figure class="statement-sheet">
+          <figcaption>
+            <img src="../assets/brand/header-light.svg" alt="프롤리모" width="44" height="25" loading="lazy">
+            <strong>11월 급여정산표</strong><span>예시</span>
+          </figcaption>
+          <div class="statement-body">
+            <p class="statement-scope">22일 근무 <span>·</span> 25공수 × 200,000원</p>
+            <dl>
+              <div><dt>세전 급여</dt><dd>5,000,000원</dd></div>
+              <div><dt>공제액</dt><dd>400,000원</dd></div>
+              <div><dt>예상 실수령액</dt><dd>4,600,000원</dd></div>
+              <div><dt>실제 입금액</dt><dd>4,550,000원</dd></div>
+            </dl>
+            <p class="statement-gap">예상보다 <strong>50,000원</strong> 적게 들어왔어요.</p>
+          </div>
+        </figure>
+      </article>
       <p class="example-note">개발 중인 앱의 예시입니다. 기록과 금액은 예시이며 출시 화면은 달라질 수 있어요.</p>
     </section>
       <section id="app-preview" class="mag-app-preview section-anchor mag-shell band more-screens" aria-labelledby="app-preview-title">
@@ -120,14 +149,14 @@
       </section>
 
     <section id="field-notes" class="mag-shell band">
-      <p class="label">04　안전 문자함 · 현장 이야기</p>
+      <p class="label">05　안전 문자함 · 현장 이야기</p>
       <div class="tiles">
         <a href="../guide/"><img src="../assets/characters/tech.jpg" alt="현장에서 휴대폰을 든 룸과 옆에 선 셈" loading="lazy" decoding="async"><h3>안전 문자함 →</h3><p>출근길에 소중한 사람이 보낸 응원을 다시 읽어 보세요.</p></a>
         <div><a href="../magazine/ai-and-concrete/"><img src="../assets/editorial/industrial-pipes.webp" alt="현장 배관" loading="lazy" decoding="async"><h3>현장 이야기 →</h3><p>현장 기술과 안전, 일하는 사람들의 이야기를 프롤리모 칼럼에서 만나보세요.</p></a><a class="sample-link" href="../magazine/ai-and-concrete/">칼럼 읽기 · AI가 빠르게 발전하는 시대에도 배관공이 필요한 이유 ↗</a></div>
       </div>
     </section>
     <section class="mag-shell band">
-      <p class="label">05　현장터 · 일자리 · 걸음수</p>
+      <p class="label">06　현장터 · 일자리 · 걸음수</p>
       <div class="tiles three">
         <article><h3>현장터</h3><p>필요한 물건을 찾아보고 현장 근처에서 직접 거래해요.</p></article>
         <article><h3>일자리</h3><p>함께 일할 동료를 구하거나 일자리를 찾아보세요.</p></article>

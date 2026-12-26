@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1023">
+  <meta name="robots" content="noindex">
+  <title>급여정산표 예시 · 프롤리모 앱 소개</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/NotoSansKR-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/styles.css?v=20261111-noto">
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back" href="../#payroll"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>앱 소개</a>
+      <a class="save" href="./frolymo-payroll-example.pdf" download="프롤리모_급여정산표_예시_2026-11.pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF 저장</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>급여정산표 예시</h1>
+    <p class="intro">프롤리모 앱에서 가상 근무 기록으로 만든 개인 확인용 자료예요. 회사가 발급하는 임금명세서와는 달라요.</p>
+    <div id="controls" hidden>
+      <div class="modes" role="group" aria-label="보기 방식">
+        <button type="button" data-mode="large" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6m-3-3h6m2 5 6 6"/></svg>큰 글씨</button>
+        <button type="button" data-mode="print" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>PDF 원본</button>
+      </div>
+      <div class="pages" role="group" aria-label="정산표 쪽 선택">
+        <button type="button" aria-pressed="true" aria-controls="sheet1">1쪽　급여정산표</button>
+        <button type="button" aria-pressed="false" aria-controls="sheet2">2쪽　날짜별 공수</button>
+      </div>
+    </div>
+    <section id="sheet1" aria-label="1쪽 급여정산표">
+      <div class="readable">
+        <h2>2026년 11월 급여정산표</h2>
+        <p class="site">설비공사 현장 (예시) · 가상 건설</p>
+        <dl>
+          <div><dt>근무일수</dt><dd>22일</dd></div>
+          <div><dt>총공수</dt><dd>25공수</dd></div>
+          <div><dt>하루 단가</dt><dd>200,000원</dd></div>
+          <div><dt>세전 급여</dt><dd>5,000,000원</dd></div>
+          <div><dt>공제액 <small>직접 입력</small></dt><dd>400,000원</dd></div>
+          <div class="net"><dt>예상 실수령액</dt><dd>4,600,000원</dd></div>
+          <div><dt>실제 입금액</dt><dd>4,550,000원</dd></div>
+          <div><dt>입금일</dt><dd>2026년 12월 7일</dd></div>
+        </dl>
+        <p class="difference">예상보다 <strong>50,000원</strong> 적게 들어왔어요.</p>
+      </div>
+      <img class="printed" src="./page-1.png" width="1796" height="2540" alt="11월 급여정산표 원본. 22일 근무, 25공수, 세전 500만 원, 공제 40만 원, 예상 실수령액 460만 원, 실제 입금액 455만 원. 예상보다 5만 원 적게 입금된 예시." hidden>
+    </section>
+    <section id="sheet2" aria-label="2쪽 날짜별 공수">
+      <div class="readable">
+        <h2>2026년 11월 날짜별 공수</h2>
+        <p class="site">설비공사 현장 (예시) · 하루 단가 200,000원</p>
+        <table aria-label="2026년 11월 근무일별 공수와 세전 급여 예시">
+          <thead><tr><th scope="col">근무일</th><th scope="col">공수</th><th scope="col">세전 급여</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2일 (월)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">3일 (화)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">4일 (수)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">5일 (목)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">6일 (금)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">9일 (월)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">10일 (화)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">11일 (수)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">12일 (목)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">13일 (금)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">14일 (토)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">16일 (월)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">17일 (화)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">18일 (수)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">19일 (목)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">20일 (금)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">23일 (월)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">24일 (화)</th><td>1.5</td><td>300,000원</td></tr>
+            <tr><th scope="row">25일 (수)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">26일 (목)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">27일 (금)</th><td>1.0</td><td>200,000원</td></tr>
+            <tr><th scope="row">30일 (월)</th><td>1.0</td><td>200,000원</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">합계</th><td>25.0</td><td>5,000,000원</td></tr></tfoot>
+        </table>
+      </div>
+      <img class="printed" src="./page-2.png" width="1796" height="2540" alt="11월 일자별 공수 상세 내역서 원본. 1공수 16일과 1.5공수 6일, 총 25공수, 세전 급여 500만 원. 날짜별 내역은 큰 글씨로도 볼 수 있습니다." hidden>
+    </section>
+    <button type="button" id="next" hidden>2쪽 날짜별 공수 보기 →</button>
+    <noscript><a class="open" href="./frolymo-payroll-example.pdf">급여정산표 예시 PDF 열기</a></noscript>
+  </main>
+</body>
+</html>
