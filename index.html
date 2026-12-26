@@ -23,6 +23,26 @@
   <link rel="preload" href="./assets/characters/morning-phone.jpg" as="image" media="(max-width: 690px)">
   <link rel="stylesheet" href="./css/life.css">
   <script src="./js/life.js" defer></script>
+  <!-- channel metadata -->
+  <link rel="stylesheet" href="./css/channels.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://frolymo.com/#organization",
+  "name": "프롤리모",
+  "alternateName": "FROLYMO",
+  "url": "https://frolymo.com/",
+  "logo": "https://frolymo.com/assets/brand/apple-touch-icon-frolymo.png",
+  "sameAs": [
+    "https://www.youtube.com/@FROLYMO",
+    "https://www.band.us/@frolymo",
+    "https://www.threads.com/@frolymo",
+    "https://www.instagram.com/frolymo/"
+  ]
+}
+  </script>
+  <!-- /channel metadata -->
 </head>
 <body id="home">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -145,6 +165,28 @@
         <a class="channel" href="https://www.youtube.com/@FROLYMO" target="_blank" rel="noopener noreferrer" aria-label="프롤리모 유튜브 구독하기, 새 창에서 채널 열기"><svg class="yt"><use href="#youtube"/></svg>유튜브 구독하기<svg class="external"><use href="#out"/></svg></a>
       </div>
     </section>
+  <!-- channels -->
+    <section class="social wrap" id="social-channels" aria-labelledby="social-title">
+      <h2 id="social-title">프롤리모와 함께해요</h2>
+      <div class="social-links">
+        <a class="social-link" href="https://www.band.us/@frolymo" target="_blank" rel="noopener noreferrer" aria-label="네이버 밴드 · 알아두면 좋은 현장 뉴스, 새 창에서 열기">
+          <img src="./assets/social/band.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span><strong>네이버 밴드</strong><span>알아두면 좋은 현장 뉴스</span></span>
+          <svg aria-hidden="true" focusable="false"><use href="#out"/></svg>
+        </a>
+        <a class="social-link" href="https://www.threads.com/@frolymo" target="_blank" rel="noopener noreferrer" aria-label="스레드 · 현장 동료들과 나누는 일상, 새 창에서 열기">
+          <img src="./assets/social/threads.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span><strong>스레드</strong><span>현장 동료들과 나누는 일상</span></span>
+          <svg aria-hidden="true" focusable="false"><use href="#out"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/frolymo/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 · 프롤리모가 만들어가는 이야기, 새 창에서 열기">
+          <img src="./assets/social/instagram.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span><strong>인스타그램</strong><span>프롤리모가 만들어가는 이야기</span></span>
+          <svg aria-hidden="true" focusable="false"><use href="#out"/></svg>
+        </a>
+      </div>
+    </section>
+  <!-- /channels -->
   </main>
   <footer id="contact">
     <div class="wrap foot"><div><a class="logo" href="#home"><img src="./assets/brand/header-light.svg" alt="" width="46" height="26">FROLYMO</a>
