@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
+  <meta name="referrer" content="no-referrer">
+  <title>현장연구소 | 프롤리모 FROLYMO</title>
+  <meta name="description" content="공수 기록, 급여 정산, 앱 사용과 현장 생활에서 불편했던 점을 로그인 없이 프롤리모에 보내 주세요. 공개에 동의한 의견은 운영자가 검토한 익명 요약으로만 소개합니다.">
+  <link rel="canonical" href="https://frolymo.com/lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FROLYMO">
+  <meta property="og:title" content="프롤리모 현장연구소">
+  <meta property="og:description" content="현장에서 일할 때 어떤 점이 불편하셨나요? 로그인 없이 의견을 남겨 주세요.">
+  <meta property="og:url" content="https://frolymo.com/lab/">
+  <meta property="og:image" content="https://frolymo.com/assets/characters/tech.jpg">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-frolymo.png">
+  <link rel="preload" href="../assets/fonts/NotoSansKR-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/life.css">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body class="lab-page" id="lab-top">
+  <a class="skip" href="#write">의견 쓰기로 바로가기</a>
+  <header class="top">
+    <div class="wrap head">
+      <a class="logo" href="../" aria-label="프롤리모 홈"><img src="../assets/brand/header-dark.svg" alt="" width="51" height="29">FROLYMO</a>
+      <nav aria-label="주 메뉴">
+        <a href="../">홈</a><a href="../#field-notes">현장 이야기</a><a href="../#brand">브랜드 소개</a><a href="../app/">앱 소개</a><a href="#lab-top" class="lab-nav" aria-current="page">현장연구소</a>
+      </nav>
+      <a class="channel lab-jump" href="#public">공개 의견 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <div class="lab-hero">
+      <div class="wrap lab-columns">
+        <section class="lab-intro" aria-labelledby="lab-title">
+          <h1 id="lab-title">현장연구소</h1>
+          <p class="lab-question">현장에서 일할 때<br>뭐가 불편하셨나요<span>?</span></p>
+          <p class="lab-description">공수를 적을 때부터 급여를 맞춰 볼 때까지, 바뀌면 좋을 점을 알려 주세요.</p>
+          <img class="lab-art" src="../assets/characters/tech.jpg" alt="공사 현장에서 휴대폰과 계산기를 든 프롤리모 동료 룸과 셈" width="1800" height="1090">
+          <p class="lab-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg><span>로그인 없이 보낼 수 있어요. <br>의견 원문은 프롤리모 운영자만 읽습니다.</span></p>
+        </section>
+
+        <section class="lab-sheet" id="write" aria-labelledby="write-title">
+          <h2 id="write-title" tabindex="-1">의견 남기기</h2>
+          <p id="connection" class="lab-notice" role="status">의견을 보낼 수 있는지 확인하고 있어요.</p>
+          <noscript><p class="lab-notice">자바스크립트를 켜야 의견을 보낼 수 있습니다. 현재 입력 내용은 전송되지 않습니다.</p></noscript>
+          <form id="feedback" autocomplete="off" method="post" novalidate>
+            <fieldset id="fields" disabled>
+              <legend class="sr-only">의견 작성과 이용 동의</legend>
+              <fieldset class="lab-categories">
+                <legend>어떤 이야기인가요?</legend>
+                <div class="lab-choices">
+                  <label><input type="radio" name="category" value="공수 기록" required><span>공수 기록</span></label>
+                  <label><input type="radio" name="category" value="급여·정산"><span>급여·정산</span></label>
+                  <label><input type="radio" name="category" value="앱 사용"><span>앱 사용</span></label>
+                  <label><input type="radio" name="category" value="현장 생활"><span>현장 생활</span></label>
+                  <label><input type="radio" name="category" value="기타"><span>기타</span></label>
+                </div>
+              </fieldset>
+              <div class="lab-label-row">
+                <label for="opinion">의견을 적어 주세요</label>
+                <span id="counter" aria-hidden="true">0 / 800자</span>
+              </div>
+              <textarea id="opinion" rows="4" required autocomplete="off" spellcheck="false" autocorrect="off" aria-describedby="text-help" placeholder="예를 들어, 지난주에 일한 날만 모아서 공수를 확인하고 싶어요."></textarea>
+              <p class="lab-hint" id="text-help">5~800자로 작성해 주세요. 이름, 전화번호, 이메일, 업체명이나 정확한 현장명은 빼 주세요.</p>
+              <div class="lab-trap" aria-hidden="true"><label>비워 두세요<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+              <div class="lab-consents">
+                <label class="lab-consent"><input type="checkbox" id="consent" required aria-describedby="usage"><span><strong>필수</strong> 의견 수집과 이용에 동의합니다.</span></label>
+                <div class="lab-usage" id="usage">
+                  <p>분류, 의견, 접수 시각·번호와 동의 여부를 Google Apps Script와 사무소에 보관해 서비스를 개선합니다. 개인을 알아볼 수 없게 정리한 통계와 개선 이력은 정부 지원사업 증빙에 활용할 수 있습니다.</p>
+                  <p>접수 후 365일이 지나면 다음 접속 때 원문을 삭제합니다. 동의하지 않으면 접수할 수 없습니다.</p>
+                  <details>
+                    <summary>보관 및 동의 철회 안내</summary>
+                    <p>동의를 철회하려면 접수번호를 적어 <a href="../privacy/#field-lab">개인정보처리방침</a>에 안내된 이메일로 요청해 주세요. Google 서비스 이용 중 국외에서 처리될 수 있습니다.</p>
+                  </details>
+                </div>
+                <label class="lab-consent"><input type="checkbox" id="public-consent" aria-describedby="public-help"><span><strong>선택</strong> 익명 요약 공개에 동의합니다.</span></label>
+                <p id="public-help" class="lab-usage">선택한 경우에만 운영자가 검토한 익명 요약과 답변을 아래에 소개할 수 있습니다. 선택하지 않아도 의견을 보낼 수 있어요.</p>
+              </div>
+              <p id="error" class="lab-error" role="alert" tabindex="-1" hidden></p>
+              <button type="submit" id="submit-opinion" class="lab-submit" disabled>의견 보내기</button>
+            </fieldset>
+          </form>
+          <section id="receipt" class="lab-receipt" aria-labelledby="receipt-title" tabindex="-1" hidden>
+            <h3 id="receipt-title">의견을 접수했습니다.</h3>
+            <dl><dt>접수일</dt><dd id="received-date"></dd><dt>접수번호</dt><dd id="received-id"></dd></dl>
+            <p>동의 철회를 요청하실 때 필요하니 접수번호를 따로 보관해 주세요. 이 화면을 닫으면 다시 볼 수 없습니다.</p>
+            <p id="received-privacy"></p>
+            <button type="button" class="lab-secondary" id="another">다른 의견 남기기</button>
+          </section>
+        </section>
+      </div>
+    </div>
+    <section class="wrap lab-public" id="public" aria-labelledby="public-title">
+      <div class="lab-public-heading">
+        <h2 id="public-title">공개 의견과 답변</h2>
+        <p>공개에 동의한 의견 중 운영자가 검토한 익명 요약과 진행 상황을 보여 드립니다.</p>
+      </div>
+      <div class="lab-results">
+        <p id="list-status" role="status">공개 의견을 확인하고 있어요.</p>
+        <button id="reload" class="lab-secondary" type="button" hidden>다시 불러오기</button>
+        <div id="list"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><a class="logo" href="../"><img src="../assets/brand/header-light.svg" alt="" width="46" height="26">FROLYMO</a><p>© 2026 FROLYMO</p></div>
+      <div class="links"><a href="../app/">앱 소개</a><a href="../guide/">사용 안내</a><a href="../faq/">자주 묻는 질문</a><a href="../privacy/#field-lab">개인정보처리방침</a></div>
+    </div>
+  </footer>
+</body>
+</html>

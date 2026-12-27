@@ -7,7 +7,12 @@ buttons=lambda s:re.findall(r'<a class="channel".*?</a>',s)
 assert len(buttons(page))==2 and buttons(page)==buttons(old)
 assert page.index('class="follow"')<page.index('id="social-channels"')<page.index('<footer id="contact">')
 assert old[old.index('<footer'):]==page[page.index('<footer'):]
-assert page[page.index('<body'):page.index('  <!-- channels -->')]==old[old.index('<body'):old.index('  </main>\n  <footer')]
+# Reconstruct the original markup except for the dedicated invitation and navigation link.
+assert page.count('class="lab-nav"')==1 and page.count('class="lab-invite"')==1
+body=page[page.index('<body'):page.index('  <!-- channels -->')]
+body=body.replace('<a class="lab-nav" href="./lab/">현장연구소</a>','')
+body=re.sub(r'<aside class="lab-invite".*?</aside>\n    ','',body,flags=re.S)
+assert body==old[old.index('<body'):old.index('  </main>\n  <footer')]
 data=json.loads((root/'channels.json').read_text())
 schema=re.findall(r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
 assert len(schema)==1

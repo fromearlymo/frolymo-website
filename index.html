@@ -25,6 +25,7 @@
   <script src="./js/life.js" defer></script>
   <!-- channel metadata -->
   <link rel="stylesheet" href="./css/channels.css">
+  <link rel="stylesheet" href="./lab/lab.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +58,7 @@
     <div class="wrap head">
       <a class="logo" href="./" aria-label="프롤리모 홈"><img src="./assets/brand/header-dark.svg" alt="" width="51" height="29">FROLYMO</a>
       <nav aria-label="주 메뉴">
-        <a href="#home" aria-current="location">홈</a><a href="#field-notes">현장 이야기</a><a href="#brand">브랜드 소개</a><a href="./app/">앱 소개</a>
+        <a href="#home" aria-current="location">홈</a><a href="#field-notes">현장 이야기</a><a href="#brand">브랜드 소개</a><a href="./app/">앱 소개</a><a class="lab-nav" href="./lab/">현장연구소</a>
       </nav>
       <a class="channel" href="https://www.youtube.com/@FROLYMO" target="_blank" rel="noopener noreferrer" aria-label="프롤리모 유튜브 구독하기, 새 창에서 채널 열기"><svg class="yt"><use href="#youtube"/></svg>유튜브 구독하기<svg class="external"><use href="#out"/></svg></a>
     </div>
@@ -102,6 +103,13 @@
         <button type="button" aria-label="다음 이야기"><svg><use href="#next"/></svg></button>
       </div>
     </section>
+    <aside class="lab-invite" aria-label="현장연구소">
+      <a class="wrap lab-invite-link" href="./lab/">
+        <span class="lab-invite-title">현장연구소</span>
+        <span class="lab-invite-copy">현장에서 불편했던 점을 알려 주세요.</span>
+        <span class="lab-invite-action">의견 남기기<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </aside>
     <section id="field-notes" class="wrap stories" aria-labelledby="stories-title">
       <div class="stories-head">
         <h2 id="stories-title">현장 이야기</h2>
