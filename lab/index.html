@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-frolymo.png">
   <link rel="preload" href="../assets/fonts/NotoSansKR-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/life.css">
-  <link rel="stylesheet" href="./lab.css?v=1228-board-v2">
-  <script type="module" src="./lab.js?v=1228-board-v2"></script>
+  <link rel="stylesheet" href="./lab.css?v=1228-screens">
+  <script type="module" src="./lab.js?v=1228-screens"></script>
 </head>
 <body class="lab-page" id="lab-top">
   <a class="skip" href="#write">의견 쓰기로 바로가기</a>
@@ -173,7 +173,22 @@
     <section class="wrap lab-public" id="public" aria-labelledby="public-title">
       <div class="lab-public-heading">
         <h2 id="public-title">공개 의견과 답변</h2>
-        <p>현장 동료가 보내주신 의견과 프롤리모의 답변을 최신순으로 모았어요.</p>
+        <p>궁금한 기능을 찾아 앱 화면을 펼쳐 보세요.</p>
+        <div class="feature-tools" role="search" aria-label="공개 의견과 답변 검색">
+          <div class="feature-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5 5"/></svg>
+            <input id="feature-search" type="search" placeholder="기능이나 단어 검색" aria-label="기능이나 단어 검색" aria-controls="list" autocomplete="off" maxlength="80">
+            <button type="button" id="feature-reset" hidden>지우기</button>
+          </div>
+          <div class="feature-terms" aria-label="바로 찾기">
+            <button type="button" aria-pressed="false">금액 숨기기</button>
+            <button type="button" aria-pressed="false">일비</button>
+            <button type="button" aria-pressed="false">세금</button>
+            <button type="button" aria-pressed="false">벽돌 달력</button>
+            <button type="button" aria-pressed="false">날씨</button>
+          </div>
+          <p id="feature-count" role="status" aria-atomic="true"></p>
+        </div>
         <div class="reaction-info">
           <p id="reaction-help" hidden>나도 필요했던 기능에 좋아요를 눌러 보세요. 좋아요는 이벤트 점수에 포함되지 않아요.</p>
           <div id="like-account" hidden><b>이메일 로그인 중</b><button type="button" id="like-logout">로그아웃</button><button type="button" id="like-clear">내 좋아요 모두 취소</button></div>

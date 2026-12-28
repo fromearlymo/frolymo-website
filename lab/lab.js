@@ -135,6 +135,46 @@ function element(tag, text) {
   return node;
 }
 
+// A screenshot is eligible only after review and only for its own completed answer.
+// No visitor-provided filenames, links, attachments or free-text image matching.
+const verifiedScreens = new Map([
+  ['guide-pay', ['../assets/guide/guide-11-hide-income.webp', '공수 12.5는 보이고 예상 금액은 가려진 홈 화면', '단가 가리기 숨기기 금액 가리기 금액 숨김 눈 아이콘']],
+  ['guide-daily', ['./screens/daily.png', '공수 기록하기에서 일비 15,000원과 계좌이체를 선택한 화면', '일비 등록 계좌이체 현금 수령 지급']],
+  ['guide-tax', ['../assets/guide/guide-06-income.webp', '홈에서 세후로 보기를 선택해 공제 후 예상 금액을 확인하는 화면', '세금 세전 세후 공제액 실수령액 예상급여 4대보험']],
+  ['guide-year', ['../assets/guide/guide-09-yearly.webp', '1월부터 12월까지 일한 날이 월별로 채워진 연도별 공수 통계', '일년 1년 12개월 열두달 연간 연도별 벽돌달력 근무일']],
+  ['guide-weather', ['../assets/guide/guide-13-weather-detail.webp', '현장 날씨에 지역과 시간별 예보, 7일 예보가 표시된 화면', '기상 비 강수량 기온 일기예보 주간날씨']]
+]);
+const compactSearch = text => text.normalize('NFKC').toLowerCase().replace(/[\s·.,‘’“”!?-]/gu,'');
+function addAppView(article,row) {
+  const screen = row.status==='반영 완료' && verifiedScreens.get(row.id);
+  article.dataset.lookup = compactSearch([row.category,row.summary,row.reply,screen ? screen[2] : ''].join(' '));
+  if(!screen)return;
+  const [path,alt] = screen;
+  const details = document.createElement('details');
+  details.className = 'app-view';
+  const summary = element('summary','실제 화면 보기');
+  summary.setAttribute('aria-label', row.category+' 실제 화면 보기');
+  details.append(summary);
+  details.addEventListener('toggle',()=>{
+    summary.textContent=details.open?'실제 화면 접기':'실제 화면 보기';
+    summary.setAttribute('aria-label',row.category+' '+summary.textContent);
+    if(!details.open || details.querySelector('figure'))return;
+    const figure=document.createElement('figure');
+    const caption=element('figcaption','앱 테스트 화면입니다. 금액과 현장 정보는 예시입니다.');
+    const link=element('a','원본 크기로 보기 ↗');
+    link.href=path;link.target='_blank';link.rel='noopener noreferrer';
+    const img=document.createElement('img');
+    img.alt=alt;img.decoding='async';
+    img.addEventListener('error',()=>{
+      link.remove();
+      caption.textContent='화면을 불러오지 못했어요. 위 답변에서 사용 방법을 확인해 주세요.';
+    },{once:true});
+    link.prepend(img);figure.append(caption,link);details.append(figure);img.src=path;
+  });
+  article.append(details);
+}
+
+
 function publicArticle(row) {
   const article = document.createElement('article');
   article.className = 'lab-entry';
@@ -152,6 +192,7 @@ function publicArticle(row) {
     reply.append(element('b','프롤리모 답변'), element('span',row.reply));
     article.append(reply);
   }
+  addAppView(article,row);
   return article;
 }
 
@@ -598,13 +639,62 @@ async function startLab() {
   get('another').addEventListener('click',reopenForm);
   get('event-jump').addEventListener('click',()=>{if(receipt.hidden===false)reopenForm();});
 
+  const more=get('load-more'), pageStatus=get('page-status');
+  let next='',busyList=false,generation=0,observer,localTail=[];
+  const search=get('feature-search'), reset=get('feature-reset'), countLabel=get('feature-count');
+  const shortcuts=[...document.querySelectorAll('.feature-terms button')];
+  const earlier=previousFeedback.map(([id,category,summary,reply])=>({id,category,summary,reply,status:'반영 완료'}));
+  const seen=new Set();
+  let remaining=0, failedPage=false, searching=false;
+  const query=()=>compactSearch(search.value);
+  function filterAnswers(){
+    const word=query();
+    reset.hidden=!search.value;
+    for(const button of shortcuts)button.setAttribute('aria-pressed',String(compactSearch(button.textContent)===word));
+    let found=0;
+    for(const article of list.children){
+      article.hidden=word ? !article.dataset.lookup.includes(word) : !!next && article.hasAttribute('data-earlier');
+      if(!article.hidden)found++;
+    }
+    countLabel.textContent=!word?'':found?'검색 결과 '+found+'건'+(next?' · 불러온 의견 기준':''):
+      next||busyList?'불러온 의견에는 해당 단어가 없어요.':'검색 결과가 없어요. 다른 단어로 찾아보세요.';
+    if(!failedPage)more.textContent=word?'이전 의견 더 검색하기':'이전 의견 더 보기';
+  }
+  function loadMatches(){
+    if(!query()||!next||busyList||failedPage||!remaining)return;
+    remaining--;
+    void refresh(true);
+  }
+  function searchChanged(){
+    // Search is local. Fetch older public pages once, never send the query.
+    observer?.disconnect();
+    if(query()){
+      if(!searching)remaining=5;
+      searching=true;
+      if(next)appendRows(earlier);
+    }else{
+      searching=false;
+      remaining=0;
+      if(next&&!busyList&&!failedPage)observer?.observe(more);
+    }
+    filterAnswers();
+    loadMatches();
+  }
+  search.addEventListener('input',searchChanged);
+  reset.addEventListener('click',()=>{search.value='';searchChanged();search.focus();});
+  for(const button of shortcuts)button.addEventListener('click',()=>{
+    search.value=button.getAttribute('aria-pressed')==='true'?'':button.textContent;
+    searchChanged();
+  });
+
   const config = await requestJson(fetch,'./endpoint.json').catch(() => null);
   const url = endpointUrl(config);
   if (!url) {
     connection.textContent = '지금은 의견 접수를 준비하고 있어요. 이 화면에서는 의견을 보낼 수 없습니다.';
     submit.textContent = '접수 준비 중';
     status.textContent = '최근 의견에 연결되지 않아 이전 답변만 보여 드립니다.';
-    for (const [id,category,summary,reply] of previousFeedback) list.append(publicArticle({id,category,summary,reply,status:'반영 완료'}));
+    for(const row of earlier) list.append(publicArticle(row));
+    filterAnswers();
     return;
   }
 
@@ -619,9 +709,6 @@ async function startLab() {
     submit.textContent = '의견을 보낼 수 없습니다';
   }
 
-  const more=get('load-more'), pageStatus=get('page-status');
-  let next='',busyList=false,generation=0,observer,localTail=[];
-  const seen=new Set();
   function appendRows(rows){
     const batch=document.createDocumentFragment();
     let first=null;
@@ -630,14 +717,14 @@ async function startLab() {
       if(seen.has(key))continue;
       seen.add(key);
       const article=publicArticle(row);
-      if(!first)first=article;
+      if(verifiedScreens.has(row.id))article.dataset.earlier='';
+      if(!first && (!query()||article.dataset.lookup.includes(query())))first=article;
       likes.attach(article,row.id);
       batch.append(article);
     }
-    list.append(batch);
+    list.insertBefore(batch,list.querySelector('[data-earlier]'));
     return first;
   }
-  const earlier=previousFeedback.map(([id,category,summary,reply])=>({id,category,summary,reply,status:'반영 완료'}));
   async function refresh(append=false,manual=false){
     if(append && (busyList||!next))return;
     const seq=++generation;
@@ -665,31 +752,40 @@ async function startLab() {
       localTail=legacy?fetched.slice(10):[];
       if(localTail.length)cursor='snapshot';
       if(!append){list.replaceChildren();seen.clear();}
+      if(cursor && cursor!=='snapshot' && cursor===before)throw new Error('cursor');
       next=cursor;
-      const first=appendRows(next?rows:rows.concat(earlier));
+      failedPage=false;
+      const first=appendRows(rows);
+      if(!next||query())appendRows(earlier);
+      filterAnswers();
       status.textContent=pageStatus.textContent='';
       more.hidden=!next;
-      more.textContent='이전 의견 더 보기';
+
       if(manual&&first){first.tabIndex=-1;first.focus({preventScroll:false});}
-      if(next)observer?.observe(more);
+      if(next&&!query())observer?.observe(more);
     }catch(err){
       if(seq!==generation)return;
+      failedPage=true;
       if(append && err.message!=='cursor'){
         pageStatus.textContent='이전 의견을 불러오지 못했어요. 버튼을 눌러 다시 시도해 주세요.';
         more.textContent='다시 불러오기';
       }else{
-        if(!list.childElementCount)appendRows(earlier);
+        appendRows(earlier);
         next='';more.hidden=true;pageStatus.textContent='';
         status.textContent=err.message==='cursor'?'목록이 바뀌었어요. 처음부터 다시 불러와 주세요.':'최근 의견을 불러오지 못해 확인 가능한 답변만 보여 드려요.';
         reload.hidden=false;
       }
     }finally{
-      if(seq===generation){busyList=false;more.disabled=false;list.setAttribute('aria-busy','false');}
+      if(seq===generation){
+        busyList=false;more.disabled=false;list.setAttribute('aria-busy','false');
+        filterAnswers();
+        loadMatches();
+      }
     }
   }
   if('IntersectionObserver' in window){
     observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)&&document.activeElement!==more)void refresh(true);
+      if(!query()&&!failedPage&&entries.some(e=>e.isIntersecting)&&document.activeElement!==more)void refresh(true);
     },{rootMargin:'0px 0px 220px 0px'});
   }
   more.addEventListener('click',()=>refresh(true,true));
