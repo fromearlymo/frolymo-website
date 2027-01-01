@@ -1,0 +1,8 @@
+
+.calendar77{width:100%;max-width:320px;margin-inline:auto;text-align:center;align-self:center;justify-self:center}
+.calendar77 [role="group"]:not([hidden]){background:#171c31;display:flex;gap:3px;border-radius:16px;padding:4px;margin:0 auto 14px;max-width:300px;box-shadow:inset 0 2px 5px #080b18}
+.calendar77 button{cursor:pointer;border:0;font-family:inherit;font-size:15px;font-weight:700;min-height:44px;flex:1;color:#f8f7ff;background:transparent;border-radius:12px;padding:4px;white-space:nowrap}
+.calendar77 button[aria-pressed=true]{color:#17162d;background:#bdb0ff;box-shadow:0 2px 0 #7669ac,inset 0 1px 1px #efeaff}
+.calendar77 button:focus-visible{outline:3px solid #e99018;outline-offset:2px}
+.calendar77 output{display:block;color:inherit;font-size:15px;line-height:1.55;font-weight:700;margin-top:12px}
+.calendar77 .feature-phone{margin-inline:auto;max-width:100%}

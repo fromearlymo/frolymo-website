@@ -27,6 +27,8 @@
   <script src="../js/config.js" defer></script>
   <script src="../js/main.js" defer></script>
 <link rel="stylesheet" href="../css/responsive.css?v=1216-2">
+  <link rel="stylesheet" href="../css/calendar-77.css">
+  <script src="../js/calendar-77.js" defer></script>
 </head>
 <body class="editorial-page guide-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -66,7 +68,7 @@
         </article>
         <article class="info-card">
           <h3>벽돌 달력으로 한 달을 돌아봐요</h3>
-          <p>하루 일한 공수가 달력의 벽돌 하나에 쌓여요. 일한 날과 쉰 날을 한눈에 보고, 궁금한 날짜를 누르면 그날의 공수와 현장을 확인해요.</p>
+          <p>공수와 금액을 바꿔 보세요. 일한 날은 날짜 아래에 공수나 예상 금액이 뜨고, 휴무로 표시한 날은 두 화면 모두 파란색으로 보여요.</p>
           <a href="../guide/#brick-calendar">벽돌 달력 사용 방법 <span aria-hidden="true">→</span></a>
         </article>
         <article class="info-card">
@@ -87,11 +89,19 @@
       </div>
       <div class="guide-feature-preview">
         <figure class="guide-preview">
+          <div class="calendar77">
+          <div hidden role="group" aria-label="예시 달력 표시 방식">
+            <button type="button" data-view="units" aria-pressed="true">공수</button>
+            <button type="button" data-view="pay" aria-pressed="false">금액</button>
+            <button type="button" data-view="hidden" aria-pressed="false">숨김</button>
+          </div>
           <div class="mag-phone-frame">
-            <a href="../assets/guide/guide-calendar-2027.png" aria-label="선택한 달에 일한 날과 공수 크기를 벽돌 색으로 보여 주는 달력 크게 보기">
-              <img src="../assets/guide/guide-calendar-2027.png" width="840" height="1860" alt="선택한 달에 일한 날과 공수 크기를 벽돌 색으로 보여 주는 달력" loading="lazy" decoding="async">
+            <a href="../assets/guide/calendar-units-77.png" aria-label="1월 공수 보기 크게 보기">
+              <img src="../assets/guide/calendar-units-77.png" width="840" height="1860" alt="1월 공수 보기 · 근무 21일, 휴무 10일, 총 22공수" loading="lazy" decoding="async">
             </a>
           </div>
+          <output>1월 12일 · 2공수</output>
+        </div>
           <figcaption>기록과 금액은 화면 예시이며, 실제 출시 화면은 달라질 수 있어요.</figcaption>
         </figure>
       </div>
