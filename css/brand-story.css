@@ -1,0 +1,35 @@
+#brand{margin:0;background:#f7f6f2;color:#101e30;word-break:keep-all}
+#brand .origin-layout{max-width:1240px;padding:clamp(24px,5vw,80px);margin:auto;display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:5vw}
+#brand h2{font-size:clamp(30px,3.6vw,56px);line-height:1.28;letter-spacing:-.06em;margin:22px 0 32px}
+#brand p{font-size:clamp(17px,1.35vw,21px);line-height:1.8;letter-spacing:-.035em;color:#425063;margin:0 0 1.18em}
+#brand strong{color:#122134}
+#brand small{font-size:17px;font-weight:800;color:#965300}
+#brand img{border-radius:24px;width:100%;height:auto}
+#brand a{color:inherit;font-size:18px;display:inline-block;font-weight:800;border-bottom:2px solid;padding-bottom:8px;text-decoration:none}
+#brand figure{margin:0}
+#brand figcaption{margin-top:15px;letter-spacing:.09em;color:#576576;font-size:13px}
+
+@media(max-width:800px){#brand .origin-layout{grid-template-columns:1fr;max-width:580px;gap:32px;padding-block:40px}
+#brand h2{font-size:clamp(27px,7.35vw,40px)}
+}
+#brand h2{font-size:clamp(26px,3.05vw,45px)}
+#brand h3{font-size:clamp(22px,2vw,31px);line-height:1.44;letter-spacing:-.055em;margin:38px 0 16px}
+#brand .origin-layout{max-width:1360px;gap:3.8vw;align-items:start}
+#brand figure{position:sticky;top:calc(var(--bar) + 20px)}
+#brand aside{padding:22px 20px;background:#11223b;color:#fff;border-radius:18px;margin:0 0 22px;font-size:17px}
+#brand .hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:16px 0 10px}
+#brand .hours i{height:28px;background:#999fba;border-radius:3px}
+#brand .hours .work{background:#ffbd51}
+#brand .hours .sleep{background:#bdb6fa}
+#brand .legend{display:flex;justify-content:space-between;font-size:clamp(13px,1.25vw,17px)}
+#brand .legend b{color:#ffcb72}
+#brand .legend span:first-of-type{color:#cfc9ff}
+#brand .closing{border-left:4px solid #e69a18;padding-left:16px;color:#192941;font-weight:700}
+ @media(max-width:800px){#brand h2{font-size:clamp(22px,6.1vw,36px)}
+#brand figure{position:static}
+#brand aside{padding:18px 13px;font-size:16px}
+}
+
+#brand{scroll-margin-top:var(--bar)}
+#brand h2{font-weight:700}
+#brand h3{font-weight:700}
