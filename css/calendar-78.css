@@ -1,10 +1,9 @@
-
 .calendar78{width:100%;max-width:320px;margin-inline:auto;text-align:center;align-self:center;justify-self:center}
-.calendar78 [role="group"]:not([hidden]){background:#0c1020;display:flex;gap:3px;border-radius:16px;padding:4px;margin:0 auto 14px;max-width:300px;box-shadow:inset 0 2px 5px #080b18}
-.calendar78 button{cursor:pointer;border:0;font-family:inherit;font-size:15px;font-weight:700;min-height:44px;flex:1;color:#f8f7ff;background:transparent;border-radius:12px;padding:4px;white-space:nowrap}
-.calendar78 button[aria-pressed=true]{color:#17162d;background:linear-gradient(#d2c8ff,#ac99f8);box-shadow:0 3px 0 #665895,inset 0 1px 1px #efeaff}
-.calendar78 button:focus-visible{outline:3px solid #e99018;outline-offset:2px}
+.calendar78 [role="group"]:not([hidden]){background:#0d1f32;display:flex;gap:3px;border-radius:16px;padding:4px;margin:0 auto 14px;max-width:300px;box-shadow:inset 0 2px 5px #081827}
+.calendar78 button{cursor:pointer;border:0;font-family:inherit;font-size:15px;font-weight:700;min-height:44px;flex:1;color:#bccfe2;background:transparent;border-radius:12px;padding:4px;white-space:nowrap}
+.calendar78 button[aria-pressed=true]{color:#15263c;background:#ffd477;box-shadow:0 3px 0 #815d22,inset 0 1px 1px #ffe5ac}
+.calendar78 button:focus-visible{outline:3px solid #27848f;outline-offset:2px}
 .calendar78 output{display:block;color:inherit;font-size:15px;line-height:1.55;font-weight:700;margin-top:12px}
 .calendar78 .feature-phone{margin-inline:auto;max-width:100%}
 
-.calendar78 button:active{transform:translateY(2px);box-shadow:inset 1px 3px 6px #090d2066}
+.calendar78 button:active{transform:translateY(2px);box-shadow:inset 1px 3px 6px #0d1f3266}

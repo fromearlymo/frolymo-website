@@ -12,7 +12,7 @@ document.querySelectorAll('.calendar78').forEach(box => {
     button.addEventListener('click', () => {
       const mode = button.dataset.view;
       const [title, detail] = captions[mode];
-      const path = '../assets/guide/calendar-' + mode + '-78.png';
+      const path = '../assets/guide/calendar-' + mode + '-89.png';
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
       image.src = path;
       link.href = path;
